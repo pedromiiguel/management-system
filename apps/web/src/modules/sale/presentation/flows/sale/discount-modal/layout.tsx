@@ -18,6 +18,7 @@ export function DiscountModalLayout({
 
   return (
     <Modal
+      instant
       title={`Desconto na venda (${SALE_HOTKEYS.discount.label})`}
       onClose={onClose}
       width={380}

@@ -15,7 +15,12 @@ export function SearchModalLayout({
   onClose,
 }: TSearchModalLayoutProps) {
   return (
-    <Modal title={`Buscar produto (${SALE_HOTKEYS.search.label})`} onClose={onClose} width={480}>
+    <Modal
+      instant
+      title={`Buscar produto (${SALE_HOTKEYS.search.label})`}
+      onClose={onClose}
+      width={480}
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault();

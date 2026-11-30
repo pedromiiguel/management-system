@@ -36,6 +36,12 @@
 
   --r: 10px;
   --r-sm: 7px;
+
+  /* movimento — ver a seção "movimento" no fim do arquivo */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 160ms;
+  --dur-modal: 200ms;
+  --dur-toast: 400ms;
 }
 
 html,
@@ -560,11 +566,10 @@ body {
   align-items: center;
   padding: 2px;
   box-sizing: border-box;
-  transition: background 0.15s;
+  transition: background-color var(--dur-press) ease;
 }
 .s-toggle.is-on {
   background: var(--accent);
-  justify-content: flex-end;
 }
 .s-knob {
   width: 16px;
@@ -940,7 +945,7 @@ body {
   position: fixed;
   bottom: 22px;
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   background: var(--ink-900);
   color: #fff;
   padding: 11px 18px;
@@ -954,6 +959,108 @@ body {
 }
 .s-toast.is-danger {
   background: var(--danger);
+}
+
+/* ---------- movimento ---------- */
+/* Regras: só transform/opacity; ease-out forte; nada em ação de teclado ou de
+   alta frequência (os modais do PDV usam <Modal instant>); com
+   prefers-reduced-motion fica só o fade, sem deslocamento. */
+
+/* posição do knob: vale com ou sem movimento */
+.s-toggle.is-on .s-knob {
+  transform: translateX(16px);
+}
+
+/* modal: fade do fundo + cartão que cresce de 0.96 (modal fica centrado) */
+.s-overlay {
+  transition: opacity var(--dur-modal) var(--ease-out);
+}
+.s-modal {
+  transition:
+    opacity var(--dur-modal) var(--ease-out),
+    transform var(--dur-modal) var(--ease-out);
+}
+@starting-style {
+  .s-overlay,
+  .s-modal {
+    opacity: 0;
+  }
+}
+.s-overlay.is-instant,
+.s-overlay.is-instant .s-modal {
+  transition: none;
+}
+
+/* toast: transição (não keyframe) para um aviso novo não reiniciar a entrada */
+.s-toast {
+  transition:
+    opacity var(--dur-toast) ease,
+    transform var(--dur-toast) ease;
+}
+@starting-style {
+  .s-toast {
+    opacity: 0;
+  }
+}
+
+/* login: o cartão sobe de leve; os itens da marca entram escalonados */
+.s-login-form,
+.s-login-feat {
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+.s-login-feat:nth-child(2) {
+  transition-delay: 50ms;
+}
+.s-login-feat:nth-child(3) {
+  transition-delay: 90ms;
+}
+.s-login-feat:nth-child(4) {
+  transition-delay: 140ms;
+}
+@starting-style {
+  .s-login-form,
+  .s-login-feat {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* feedback de clique: o botão afunda um pouco */
+  .s-btn,
+  .s-icon-btn,
+  .s-chip,
+  .s-paytile,
+  .s-checkbox {
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+  .s-btn:active:not(:disabled),
+  .s-icon-btn:active:not(:disabled),
+  .s-chip:active,
+  .s-paytile:active,
+  .s-checkbox:active {
+    transform: scale(0.97);
+  }
+
+  .s-knob {
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+
+  @starting-style {
+    .s-modal {
+      transform: scale(0.96);
+    }
+    .s-toast {
+      transform: translateY(100%);
+    }
+    .s-login-form {
+      transform: translateY(8px);
+    }
+    .s-login-feat {
+      transform: translateY(6px);
+    }
+  }
 }
 
 /* ---------- cupom não-fiscal (FR-23) — bobina térmica de 80mm ---------- */

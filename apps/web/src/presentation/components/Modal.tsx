@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { useId, type ReactNode } from 'react';
 
 export function Modal({
@@ -5,15 +6,21 @@ export function Modal({
   onClose,
   children,
   width,
+  instant,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   width?: number;
+  /** Sem animação de entrada: para modais abertos por atalho ou dezenas de vezes por dia (PDV). */
+  instant?: boolean;
 }) {
   const titleId = useId();
   return (
-    <div className="s-overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div
+      className={clsx('s-overlay', instant && 'is-instant')}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div
         className="s-modal"
         style={width ? { width } : undefined}

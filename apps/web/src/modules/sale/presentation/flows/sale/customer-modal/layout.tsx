@@ -18,6 +18,7 @@ export function CustomerModalLayout({
 }: TCustomerModalLayoutProps) {
   return (
     <Modal
+      instant
       title={`Cliente do fiado (${SALE_HOTKEYS.customer.label})`}
       onClose={onClose}
       width={460}
