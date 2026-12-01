@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { loginSchema, type LoginInput } from '@beverage/shared';
 import { useLogin } from '@modules/auth/main/auth-queries';
@@ -11,10 +11,13 @@ export function LoginController() {
   const navigate = useNavigate();
   const { redirect } = useSearch({ from: '/login' });
   const [isPasswordVisibleState, setIsPasswordVisibleState] = useState(false);
-  const { register, handleSubmit, formState } = useForm<LoginInput>({
+  const { register, handleSubmit, setFocus, formState } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
   });
   const login = useLogin();
+
+  // A tela só serve para entrar: o campo de usuário já começa com o foco.
+  useEffect(() => setFocus('login'), [setFocus]);
 
   const handleLogin = (params: LoginInput) =>
     login.mutate(params, {

@@ -42,11 +42,12 @@ export function SaleController() {
     if (!modalOpen) scanRef.current?.focus();
   }, [focusRequest, modalOpen]);
 
-  // FR-09: abre ou retoma a venda em andamento. A fila do flow serializa a
-  // dupla montagem do StrictMode, então não há duas vendas abertas.
+  // FR-09: abre ou retoma a venda em andamento. A sessão é a mesma durante toda a tela
+  // (criada uma vez), então isto roda só na montagem; a fila do flow serializa a dupla
+  // montagem do StrictMode, então não há duas vendas abertas.
   useEffect(() => {
     void session.open();
-  }, []);
+  }, [session]);
 
   const sale = flow.sale;
   const items = sale?.items ?? [];

@@ -15,7 +15,7 @@ export function PayableFormLayout({
     <Modal title="Nova conta a pagar" onClose={onClose} width={460}>
       <form onSubmit={onSubmit} className="flex flex-col gap-2.5">
         <Field label="Descrição">
-          <input autoFocus data-testid="payable-description" {...register('description')} />
+          <input data-autofocus data-testid="payable-description" {...register('description')} />
         </Field>
         <div className="flex gap-2.5">
           <Field className="flex-1" label="Fornecedor — opcional">

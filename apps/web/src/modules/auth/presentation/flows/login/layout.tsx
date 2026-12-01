@@ -33,12 +33,7 @@ export function LoginLayout({
             <div>
               <div className="s-label">Usuário</div>
               <div className="s-input is-big">
-                <input
-                  placeholder="seu login"
-                  aria-label="Usuário"
-                  autoFocus
-                  {...register('login')}
-                />
+                <input placeholder="seu login" aria-label="Usuário" {...register('login')} />
               </div>
               {fieldErrors.login ? (
                 <div className="s-error">{fieldErrors.login.message}</div>

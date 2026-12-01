@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import {
   FinancialCategoryKind,
   financialCategorySchema,
@@ -15,11 +15,12 @@ import { CategoriesLayout } from './layout';
 export function CategoriesController() {
   const { data: categories = [] } = useQuery(categoriesQuery());
   const create = useCreateCategory();
-  const { register, handleSubmit, watch, setValue, formState } = useForm<FinancialCategoryInput>({
+  const { register, handleSubmit, control, setValue, formState } = useForm<FinancialCategoryInput>({
     resolver: zodResolver(financialCategorySchema),
     mode: 'onChange',
     defaultValues: { name: '', kind: FinancialCategoryKind.EXPENSE },
   });
+  const kind = useWatch({ control, name: 'kind' });
 
   const handleSave = (input: FinancialCategoryInput) =>
     create.mutate(input, {
@@ -34,7 +35,7 @@ export function CategoriesController() {
     <CategoriesLayout
       categories={categories}
       register={register}
-      kind={watch('kind')}
+      kind={kind}
       canSubmit={formState.isValid && !create.isPending}
       onKindClick={(kind) => setValue('kind', kind)}
       onSubmit={handleSubmit(handleSave)}

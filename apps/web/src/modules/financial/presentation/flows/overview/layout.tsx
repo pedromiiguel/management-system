@@ -49,10 +49,13 @@ export function OverviewLayout({
             Receita mês a mês <span className="s-dim font-normal">(R$)</span>
           </div>
           <BarChart
-            values={monthly.map((month) => month.revenue)}
-            labels={monthly.map((month) => monthLabel(month.month))}
+            bars={monthly.map((month) => ({
+              key: month.month,
+              label: monthLabel(month.month),
+              value: month.revenue,
+            }))}
             height={CHART_HEIGHT}
-            hl={monthly.length - 1}
+            highlightKey={monthly.at(-1)?.month}
           />
           <div className="s-divider my-3.5" />
           <div className="s-card-title mb-1.5">Resultado do período</div>

@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from '@presentation/utils/toast';
 import { useCreateStockEntry } from '@modules/stock/main/stock-queries';
@@ -17,7 +18,7 @@ export function StockEntryFormController({
   onSaved,
 }: TStockEntryFormProps) {
   const createEntry = useCreateStockEntry();
-  const { register, handleSubmit, formState } = useForm<
+  const { register, handleSubmit, setFocus, formState } = useForm<
     TStockEntryFormInput,
     unknown,
     TStockEntryFormOutput
@@ -25,6 +26,9 @@ export function StockEntryFormController({
     resolver: zodResolver(stockEntryFormSchema),
     defaultValues: DEFAULT_VALUES,
   });
+
+  // Ao escolher o produto, o foco vai direto para a quantidade.
+  useEffect(() => setFocus('quantity'), [setFocus]);
 
   const handleSave = (input: TStockEntryFormOutput) =>
     createEntry.mutate(

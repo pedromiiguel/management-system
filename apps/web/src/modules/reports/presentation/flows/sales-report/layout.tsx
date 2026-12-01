@@ -64,10 +64,9 @@ export function SalesReportLayout({
           Receita por dia <span className="s-dim font-normal">(R$)</span>
         </div>
         <BarChart
-          values={days.map((day) => day.revenue)}
-          labels={days.map((day) => day.day.slice(8))}
+          bars={days.map((day) => ({ key: day.day, label: day.day.slice(8), value: day.revenue }))}
           height={CHART_HEIGHT}
-          hl={days.length - 1}
+          highlightKey={days.at(-1)?.day}
         />
         {days.length === 0 ? (
           <div className="s-dim text-[12.5px]">Sem vendas no período.</div>

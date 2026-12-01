@@ -26,7 +26,8 @@ export function CustomerModalLayout({
       <div className="s-input mb-2.5">
         <Search size={15} />
         <input
-          autoFocus
+          data-autofocus
+          aria-label="Buscar cliente"
           placeholder="Buscar cliente…"
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}

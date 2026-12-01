@@ -18,7 +18,7 @@ export const stockMovementsQuery = () =>
 const STOCK_EFFECTS = ['stock', 'products', 'reports'] as const;
 
 export function useCreateStockEntry() {
-  const onSuccess = useInvalidate(...STOCK_EFFECTS);
+  const onSuccess = useInvalidate(STOCK_EFFECTS);
   return useMutation({
     mutationFn: (params: TStockEntryParams) => makeStockGateway().registerEntry(params),
     onSuccess,
@@ -26,7 +26,7 @@ export function useCreateStockEntry() {
 }
 
 export function useCreateStockAdjustment() {
-  const onSuccess = useInvalidate(...STOCK_EFFECTS);
+  const onSuccess = useInvalidate(STOCK_EFFECTS);
   return useMutation({
     mutationFn: (params: TStockAdjustmentParams) => makeStockGateway().registerAdjustment(params),
     onSuccess,

@@ -56,6 +56,7 @@ export function GeneralLayout({
         <div className="flex gap-2">
           <div className="s-input flex-1">
             <input
+              aria-label="Meta de receita mensal (R$)"
               value={targetValue}
               onChange={(event) => onTargetChange(event.target.value)}
               placeholder="ex.: 50000,00"

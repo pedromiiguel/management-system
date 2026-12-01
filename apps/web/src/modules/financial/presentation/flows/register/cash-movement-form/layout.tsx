@@ -31,7 +31,7 @@ export function CashMovementFormLayout({
         <div className="s-label">Valor (R$)</div>
         <div className="s-input mb-2.5">
           <input
-            autoFocus
+            data-autofocus
             data-testid="cash-move-amount"
             placeholder="0,00"
             {...register('amount')}

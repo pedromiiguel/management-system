@@ -38,7 +38,7 @@ export const productSearchQuery = (term: string, limit: number) =>
 const PRODUCT_EFFECTS = ['products', 'stock', 'reports'] as const;
 
 export function useSaveProduct() {
-  const onSuccess = useInvalidate(...PRODUCT_EFFECTS);
+  const onSuccess = useInvalidate(PRODUCT_EFFECTS);
   return useMutation({
     mutationFn: (params: TSaveProductParams) => makeProductsGateway().save(params),
     onSuccess,
@@ -46,7 +46,7 @@ export function useSaveProduct() {
 }
 
 export function useDeactivateProduct() {
-  const onSuccess = useInvalidate(...PRODUCT_EFFECTS);
+  const onSuccess = useInvalidate(PRODUCT_EFFECTS);
   return useMutation({
     mutationFn: (id: string) => makeProductsGateway().deactivate(id),
     onSuccess,
@@ -54,7 +54,7 @@ export function useDeactivateProduct() {
 }
 
 export function useDeleteProduct() {
-  const onSuccess = useInvalidate(...PRODUCT_EFFECTS);
+  const onSuccess = useInvalidate(PRODUCT_EFFECTS);
   return useMutation({
     mutationFn: (id: string) => makeProductsGateway().delete(id),
     onSuccess,

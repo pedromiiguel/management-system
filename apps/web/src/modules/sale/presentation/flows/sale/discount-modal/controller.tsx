@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { DiscountType, type DiscountInput } from '@beverage/shared';
 import { DiscountModalLayout } from './layout';
 import { discountFormSchema, type TDiscountFormValues } from './schema';
@@ -7,7 +7,7 @@ import type { TDiscountModalProps } from './types';
 
 /** Desconto na venda (F4), em R$ ou em %. */
 export function DiscountModalController({ onApply, onClose }: TDiscountModalProps) {
-  const { register, handleSubmit, watch, setValue, formState } = useForm<
+  const { register, handleSubmit, control, setValue, formState } = useForm<
     TDiscountFormValues,
     unknown,
     DiscountInput
@@ -16,10 +16,11 @@ export function DiscountModalController({ onApply, onClose }: TDiscountModalProp
     mode: 'onChange',
     defaultValues: { type: DiscountType.AMOUNT, raw: '' },
   });
+  const type = useWatch({ control, name: 'type' });
 
   return (
     <DiscountModalLayout
-      type={watch('type')}
+      type={type}
       register={register}
       canApply={formState.isValid}
       onTypeChange={(type) => setValue('type', type, { shouldValidate: true })}

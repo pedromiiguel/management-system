@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { FinancialCategoryKind, type ManualEntryInput } from '@beverage/shared';
 import { toast } from '@presentation/utils/toast';
 import {
@@ -14,7 +14,7 @@ import type { TManualEntryFormFlowProps } from './types';
 
 export function ManualEntryFormController({ onClose }: TManualEntryFormFlowProps) {
   const create = useCreateManualEntry();
-  const { register, handleSubmit, watch, setValue, formState } = useForm<
+  const { register, handleSubmit, control, setValue, formState } = useForm<
     TManualEntryFormInput,
     unknown,
     ManualEntryInput
@@ -28,7 +28,7 @@ export function ManualEntryFormController({ onClose }: TManualEntryFormFlowProps
       categoryId: '',
     },
   });
-  const kind = watch('kind');
+  const kind = useWatch({ control, name: 'kind' });
   const { data: categories = [] } = useQuery(categoriesOfKindQuery(kind));
 
   // A categoria escolhida é do tipo anterior: trocar o tipo a limpa.

@@ -20,7 +20,7 @@ export function ProductFormLayout({
     <Modal title={title} onClose={onClose} width={WIDTH}>
       <form onSubmit={onSubmit} className="flex flex-col gap-3">
         <Field className="flex-1" label="Nome" error={fieldErrors.name?.message}>
-          <input autoFocus data-testid="product-name" {...register('name')} />
+          <input data-autofocus data-testid="product-name" {...register('name')} />
         </Field>
         <div className="flex gap-2.5">
           <Field className="flex-1" label="SKU" error={fieldErrors.sku?.message}>

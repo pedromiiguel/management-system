@@ -70,7 +70,7 @@ export const payablesQuery = () =>
   });
 
 export function useOpenRegister() {
-  const onSuccess = useInvalidate('cashRegister', 'financial');
+  const onSuccess = useInvalidate(['cashRegister', 'financial']);
   return useMutation({
     mutationFn: (params: TOpenRegisterParams) => makeCashRegisterGateway().open(params),
     onSuccess,
@@ -78,7 +78,7 @@ export function useOpenRegister() {
 }
 
 export function useCreateCashMovement() {
-  const onSuccess = useInvalidate('cashRegister', 'financial');
+  const onSuccess = useInvalidate(['cashRegister', 'financial']);
   return useMutation({
     mutationFn: (params: TCashMovementParams) => makeCashRegisterGateway().createMovement(params),
     onSuccess,
@@ -86,7 +86,7 @@ export function useCreateCashMovement() {
 }
 
 export function useCloseRegister() {
-  const onSuccess = useInvalidate('cashRegister', 'financial');
+  const onSuccess = useInvalidate(['cashRegister', 'financial']);
   return useMutation({
     mutationFn: (params: TCloseRegisterParams) => makeCashRegisterGateway().close(params),
     onSuccess,
@@ -94,7 +94,7 @@ export function useCloseRegister() {
 }
 
 export function useSettleReceivable() {
-  const onSuccess = useInvalidate('receivables', 'cashRegister', 'financial', 'customers');
+  const onSuccess = useInvalidate(['receivables', 'cashRegister', 'financial', 'customers']);
   return useMutation({
     mutationFn: (params: TSettleReceivableParams) => makeReceivablesGateway().settle(params),
     onSuccess,
@@ -102,7 +102,7 @@ export function useSettleReceivable() {
 }
 
 export function useCreatePayable() {
-  const onSuccess = useInvalidate('payables');
+  const onSuccess = useInvalidate(['payables']);
   return useMutation({
     mutationFn: (params: TCreatePayableParams) => makePayablesGateway().create(params),
     onSuccess,
@@ -110,7 +110,7 @@ export function useCreatePayable() {
 }
 
 export function usePayPayable() {
-  const onSuccess = useInvalidate('payables', 'cashRegister', 'financial');
+  const onSuccess = useInvalidate(['payables', 'cashRegister', 'financial']);
   return useMutation({
     mutationFn: (id: string) => makePayablesGateway().pay(id),
     onSuccess,
@@ -118,7 +118,7 @@ export function usePayPayable() {
 }
 
 export function useCreateManualEntry() {
-  const onSuccess = useInvalidate('financial');
+  const onSuccess = useInvalidate(['financial']);
   return useMutation({
     mutationFn: (params: TManualEntryParams) => makeFinancialGateway().createManualEntry(params),
     onSuccess,
@@ -126,7 +126,7 @@ export function useCreateManualEntry() {
 }
 
 export function useCreateCategory() {
-  const onSuccess = useInvalidate('financial');
+  const onSuccess = useInvalidate(['financial']);
   return useMutation({
     mutationFn: (params: TCreateCategoryParams) => makeFinancialGateway().createCategory(params),
     onSuccess,

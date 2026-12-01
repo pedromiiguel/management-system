@@ -16,7 +16,7 @@ export const rolesQuery = () =>
   });
 
 export function useCreateUser() {
-  const onSuccess = useInvalidate('users');
+  const onSuccess = useInvalidate(['users']);
   return useMutation({
     mutationFn: (params: TCreateUserParams) => makeUsersGateway().createUser(params),
     onSuccess,
@@ -24,7 +24,7 @@ export function useCreateUser() {
 }
 
 export function useCreateRole() {
-  const onSuccess = useInvalidate('roles');
+  const onSuccess = useInvalidate(['roles']);
   return useMutation({
     mutationFn: (params: TCreateRoleParams) => makeUsersGateway().createRole(params),
     onSuccess,
@@ -33,7 +33,7 @@ export function useCreateRole() {
 
 /** O nome do papel aparece na lista de usuários; o papel pode ser o do próprio usuário logado. */
 export function useUpdateRole() {
-  const onSuccess = useInvalidate('roles', 'users', 'session');
+  const onSuccess = useInvalidate(['roles', 'users', 'session']);
   return useMutation({
     mutationFn: (params: TUpdateRoleParams) => makeUsersGateway().updateRole(params),
     onSuccess,

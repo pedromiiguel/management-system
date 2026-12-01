@@ -39,7 +39,7 @@ export function DiscountModalLayout({
           </Chip>
         </div>
         <div className="s-input">
-          <input autoFocus placeholder={placeholder} {...register('raw')} />
+          <input data-autofocus placeholder={placeholder} {...register('raw')} />
         </div>
         <div className="flex gap-2 justify-between mt-3.5">
           <Button ghost onClick={onRemove}>

@@ -57,7 +57,7 @@ test.describe('Configurações — Usuários & Perfis', () => {
     await page.getByRole('button', { name: '+ Novo perfil' }).click();
     const dialog = page.getByRole('dialog', { name: 'Novo perfil' });
     await dialog.getByTestId('role-name').fill('Caixa E2E');
-    await dialog.locator('label', { hasText: 'Operar o PDV' }).getByRole('button').click();
+    await dialog.getByRole('checkbox', { name: 'Operar o PDV' }).click();
     await dialog.getByRole('button', { name: 'Criar perfil' }).click();
     await expect(dialog).toBeHidden();
 

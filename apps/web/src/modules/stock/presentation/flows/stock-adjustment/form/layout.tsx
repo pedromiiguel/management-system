@@ -21,7 +21,6 @@ export function StockAdjustmentFormLayout({
         error={fieldErrors.quantity?.message}
       >
         <input
-          autoFocus
           type="number"
           placeholder="ex.: -3 (quebra), 10 (inventário)"
           {...register('quantity', { valueAsNumber: true })}

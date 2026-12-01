@@ -1,6 +1,11 @@
 import { clsx } from 'clsx';
-import { useId, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 
+/**
+ * Modal sobre o `<dialog>` nativo aberto com `showModal()`: o navegador prende o foco
+ * dentro dele, deixa o resto da página inerte e fecha com Esc ou clique fora. O campo que deve
+ * receber o foco ao abrir é marcado com `data-autofocus`.
+ */
 export function Modal({
   title,
   onClose,
@@ -16,24 +21,35 @@ export function Modal({
   instant?: boolean;
 }) {
   const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    return () => dialog.close();
+  }, []);
+
   return (
-    <div
-      className={clsx('s-overlay', instant && 'is-instant')}
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    <dialog
+      ref={dialogRef}
+      className={clsx('s-modal', instant && 'is-instant')}
+      style={width ? { width } : undefined}
+      aria-labelledby={titleId}
+      // Esc ou clique no fundo (`closedby="any"`): quem decide fechar é o dono do modal,
+      // que o desmonta.
+      closedby="any"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
     >
-      <div
-        className="s-modal"
-        style={width ? { width } : undefined}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-      >
-        <div className="s-modal-title" id={titleId}>
-          {title}
-        </div>
-        {children}
+      <div className="s-modal-title" id={titleId}>
+        {title}
       </div>
-    </div>
+      {children}
+    </dialog>
   );
 }
 

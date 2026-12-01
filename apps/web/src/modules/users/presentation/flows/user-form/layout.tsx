@@ -14,7 +14,7 @@ export function UserFormLayout({
     <Modal title="Novo usuário" onClose={onClose} width={420}>
       <form onSubmit={onSubmit} className="flex flex-col gap-2.5">
         <Field label="Nome">
-          <input autoFocus data-testid="user-name" {...register('name')} />
+          <input data-autofocus data-testid="user-name" {...register('name')} />
         </Field>
         <div className="flex gap-2.5">
           <Field className="flex-1" label="Login">

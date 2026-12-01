@@ -23,7 +23,8 @@ export function MoneyPromptLayout({
       <div className={labelClass}>{label}</div>
       <div className="s-input">
         <input
-          autoFocus
+          data-autofocus
+          aria-label={label}
           value={raw}
           onChange={(event) => onRawChange(event.target.value)}
           placeholder="0,00"
