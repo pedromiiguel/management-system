@@ -1,6 +1,6 @@
 // Resumo das notas do Lighthouse por página, em Markdown, a partir do
-// manifest.json que o lhci grava (upload `filesystem`). Uso:
-//   node lighthouse/summary.mjs lighthouse-report >> "$GITHUB_STEP_SUMMARY"
+// manifest.json que o lhci grava (upload `filesystem`). Chamado por run.mjs:
+//   node lighthouse/summary.mjs lighthouse-report
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -30,4 +30,3 @@ console.log('## Lighthouse\n');
 console.log(`| Página | ${categories.map(([, label]) => label).join(' | ')} |`);
 console.log(`| --- | ${categories.map(() => '---:').join(' | ')} |`);
 console.log(rows.join('\n'));
-console.log('\nRelatórios completos (HTML): artefato `lighthouse` desta execução.');

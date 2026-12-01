@@ -8,7 +8,8 @@
     "build": "vp build",
     "typecheck": "tsc --noEmit",
     "preview": "vp preview",
-    "test": "vp test run"
+    "test": "vp test run",
+    "lighthouse": "node lighthouse/run.mjs"
   },
   "dependencies": {
     "@beverage/shared": "*",

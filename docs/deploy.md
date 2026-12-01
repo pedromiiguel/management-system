@@ -4,12 +4,12 @@ O workflow [`.github/workflows/ci-cd.yml`](../.github/workflows/ci-cd.yml) roda 
 todo pull request e em todo push em `main`. Cada job roda só se a parte que ele
 verifica mudou; o job `changes` decide por pasta:
 
-| Mudou                                                               | Roda                                              |
-| ------------------------------------------------------------------- | ------------------------------------------------- |
-| só docs (`docs/`, `*.md` fora dos apps…)                            | só o `check` (Oxfmt + Oxlint)                     |
-| `apps/web/`                                                         | `web`, `lighthouse` (+ deploy do front na `main`) |
-| `apps/api/` ou `railway.json`                                       | `api`, `api-e2e` (+ deploy da API)                |
-| `packages/shared/` ou infra (workflow, lockfile, `package.json`, …) | tudo                                              |
+| Mudou                                                               | Roda                                |
+| ------------------------------------------------------------------- | ----------------------------------- |
+| só docs (`docs/`, `*.md` fora dos apps…)                            | só o `check` (Oxfmt + Oxlint)       |
+| `apps/web/`                                                         | `web` (+ deploy do front na `main`) |
+| `apps/api/` ou `railway.json`                                       | `api`, `api-e2e` (+ deploy da API)  |
+| `packages/shared/` ou infra (workflow, lockfile, `package.json`, …) | tudo                                |
 
 `workflow_dispatch` (Actions → CI/CD → Run workflow) roda e publica tudo.
 
@@ -20,7 +20,6 @@ verifica mudou; o job `changes` decide por pasta:
 | `api`        | build (shared → api), type-check e testes unitários                                     |
 | `api-e2e`    | testes e2e da API contra um Postgres 17 descartável do próprio job                      |
 | `web`        | build, type-check e testes                                                              |
-| `lighthouse` | Lighthouse em todas as telas, com API e banco de exemplo (ver abaixo)                   |
 | `ci-ok`      | verde quando nenhum job falhou (pulado conta como ok) — use este como check obrigatório |
 | `deploy-api` | `railway up --ci` e smoke test (`GET /auth/me` sem token tem que dar 401)               |
 | `deploy-web` | builda o web com `VITE_API_URL` e publica os estáticos na Vercel (`--prebuilt --prod`)  |
@@ -29,19 +28,27 @@ Os deploys só rodam em push na `main` com `ci-ok` verde. O front é publicado
 depois da API quando os dois mudaram (as migrations rodam no start do
 container da API).
 
-### Lighthouse
+### Lighthouse (local, antes do push)
 
-O job `lighthouse` sobe um Postgres descartável com os dados de exemplo
-(`db:migrate` + `db:seed:fixtures`), a API e o build de produção do web no
-`vite preview`, e mede todas as telas em perfil desktop: `/login` sem sessão e
-`/sale`, `/products`, `/stock`, `/financial`, `/reports` e `/settings` logado
-como o admin do seed (`apps/web/lighthouse/login.cjs` grava a sessão antes de
-cada página). Acessibilidade e boas práticas abaixo de 90 reprovam o PR;
-desempenho abaixo de 85 e SEO abaixo de 80 só geram aviso. Páginas e limites
-em `apps/web/lighthouserc.json`; ao criar uma rota nova, inclua-a lá.
+O Lighthouse saiu do CI: levava de 2,5 a 3 minutos e segurava o `CI ok` e o
+deploy. Agora roda na máquina de quem faz o push, pelo hook
+[`.githooks/pre-push`](../.githooks/pre-push), só quando o push leva mudança em
+`apps/web/` ou `packages/shared/`. O `npm install` ativa o hook (script `prepare`
+aponta o `core.hooksPath` para `.githooks`).
 
-As notas por página aparecem no _Summary_ da execução; os relatórios HTML
-completos ficam no artefato `lighthouse`.
+O hook chama `npm run lighthouse`, que precisa da **API rodando em
+`localhost:3000`** (`npm run dev:api`) e do Chrome instalado (ou `CHROME_PATH`).
+Ele faz o build de produção do web, sobe o `vite preview` e mede todas as telas
+em perfil desktop: `/login` sem sessão e `/sale`, `/products`, `/stock`,
+`/financial`, `/reports` e `/settings` logado como o admin do seed
+(`apps/web/lighthouse/login.cjs`; outro usuário com `LHCI_LOGIN` e
+`LHCI_PASSWORD`). O Lighthouse só faz login e leituras, não altera o banco.
+Acessibilidade e boas práticas abaixo de 90 barram o push; desempenho abaixo de
+85 e SEO abaixo de 80 só geram aviso. Páginas e limites em
+`apps/web/lighthouserc.json`; ao criar uma rota nova, inclua-a lá. As notas
+saem no terminal e os relatórios HTML ficam em `apps/web/lighthouse-report/`.
+
+Para pular uma vez: `SKIP_LIGHTHOUSE=1 git push` (ou `git push --no-verify`).
 
 ### Proteção da `main`
 

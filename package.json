@@ -23,7 +23,9 @@
     "db:migrate": "npm run db:migrate --workspace apps/api",
     "db:seed": "npm run build --workspace packages/shared && npm run db:seed --workspace apps/api",
     "db:seed:fixtures": "npm run build --workspace packages/shared && npm run db:seed:fixtures --workspace apps/api",
-    "db:reset": "npm run build --workspace packages/shared && npm run db:reset --workspace apps/api"
+    "db:reset": "npm run build --workspace packages/shared && npm run db:reset --workspace apps/api",
+    "lighthouse": "npm run lighthouse --workspace apps/web",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "devDependencies": {
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
