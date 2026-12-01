@@ -49,6 +49,19 @@ Em Settings → Branches → regra para `main`, marque _Require status checks to
 pass_ e escolha **CI ok**. Não escolha os jobs individuais: quando um é pulado
 por falta de mudança, só o `ci-ok` garante o resultado.
 
+### E2E (Playwright)
+
+O workflow [`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml) roda a
+suíte do `apps/e2e` em todo PR e push na `main` que mexe em `apps/`,
+`packages/shared/` ou na infra. Sobe um Postgres 17 descartável, aplica as
+migrations e roda `npm run test:e2e` (o `playwright.config` sobe `dev:api` e
+`dev:web`; cada arquivo de teste zera o banco com `db:reset`). Em falha, o
+relatório HTML, traces e vídeos ficam no artefato `playwright-report`.
+
+Fica fora do `ci-cd.yml` de propósito: leva alguns minutos e não segura o `CI ok`
+nem o deploy. Para que ele também barre o merge, marque **E2E ok** como check
+obrigatório na mesma regra da `main`.
+
 ## O que configurar no GitHub
 
 Em **Settings → Environments**, crie o environment `production` (pode exigir

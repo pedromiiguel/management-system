@@ -7,8 +7,8 @@ const API_PORT = 3000;
 
 export const AUTH_FILE = path.join(__dirname, '.auth/operador.json');
 
-// Suíte E2E — Playwright. Local, sob demanda, apenas Chromium. Ver
-// docs/adr/0001-e2e-antes-da-refatoracao-do-front.md.
+// Suíte E2E — Playwright, apenas Chromium. Roda sob demanda e no CI
+// (.github/workflows/e2e.yml). Ver docs/adr/0001-e2e-antes-da-refatoracao-do-front.md.
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
