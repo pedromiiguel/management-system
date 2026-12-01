@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import type { TNavItem } from './types';
 
+// O destaque do item ativo desliza por posição: item novo aqui também precisa da
+// linha correspondente em `.s-nav:has(...)::before` no styles.css.
 export const NAV: TNavItem[] = [
   { icon: Barcode, label: 'PDV — Caixa', to: '/sale' },
   { icon: Package, label: 'Produtos', to: '/products' },

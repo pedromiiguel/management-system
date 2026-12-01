@@ -11,7 +11,7 @@ export function ReceiptModal({ sale, onClose }: TReceiptModalProps) {
   useHotkey('Enter', onClose, { ignoreInputs: false });
 
   return (
-    <Modal title="Venda concluída ✓" onClose={onClose} width={420}>
+    <Modal instant title="Venda concluída ✓" onClose={onClose} width={420}>
       <CupomReceipt sale={sale} />
       <div className="flex gap-2 justify-end mt-4">
         <Button ghost onClick={() => window.print()}>

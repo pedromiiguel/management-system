@@ -162,7 +162,7 @@ export function SaleLayout({
         <CustomerModal onPick={onCustomerPick} onClose={onModalClose} />
       ) : null}
       {modal.kind === 'confirm-cancel' ? (
-        <Modal title="Cancelar venda em andamento?" onClose={onModalClose}>
+        <Modal instant title="Cancelar venda em andamento?" onClose={onModalClose}>
           <div className="s-dim text-[13.5px] mb-4">
             Os itens bipados serão descartados. Nenhum estoque ou valor foi movimentado (FR-21).
           </div>
@@ -177,7 +177,7 @@ export function SaleLayout({
         </Modal>
       ) : null}
       {modal.kind === 'confirm-remove' ? (
-        <Modal title="Remover item?" onClose={onModalClose} width={420}>
+        <Modal instant title="Remover item?" onClose={onModalClose} width={420}>
           <p className="text-[13.5px] mb-[18px]">
             Remover &quot;{modal.item.product.name}&quot; da venda?
           </p>
