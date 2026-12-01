@@ -26,9 +26,10 @@ Rode só o que a mudança toca (o CI faz o mesmo, por pasta):
 ## CI/CD
 
 `.github/workflows/ci-cd.yml` roda só os jobs cuja pasta mudou (só docs → só `check`):
-check (`vp check`, sempre), shared, api (build/type-check/unitários), api-e2e, web
-(build/type-check/testes) e
-lighthouse (todas as telas, logado por uma API semeada; `apps/web/lighthouserc.json`).
+check (`vp check`, sempre), shared, api (build/type-check/unitários), api-e2e e web
+(build/type-check/testes). O Lighthouse não roda no CI: roda no hook de pre-push
+(`.githooks/pre-push`, só com mudança no web/shared, precisa de `npm run dev:api`);
+pule com `SKIP_LIGHTHOUSE=1 git push`.
 `CI ok` é o único check obrigatório. Na `main`, publica a API no Railway e/ou a web na
 Vercel. Tabela completa, secrets e variáveis: [docs/deploy.md](../deploy.md).
 

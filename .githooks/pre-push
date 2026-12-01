@@ -1,0 +1,29 @@
+#!/bin/sh
+# Roda o Lighthouse (apps/web/lighthouse/run.mjs) antes do push, só quando o
+# push leva mudança em apps/web ou packages/shared. Precisa da API em
+# localhost:3000 (`npm run dev:api`). Ativado pelo `npm install` (script
+# `prepare` da raiz aponta o core.hooksPath para .githooks).
+# Para pular uma vez: SKIP_LIGHTHOUSE=1 git push (ou git push --no-verify).
+
+[ "$SKIP_LIGHTHOUSE" = "1" ] && exit 0
+
+zero=0000000000000000000000000000000000000000
+changed=
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # Push que apaga um branch não leva código.
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then
+    # Branch novo no remoto: compara com o ponto em que saiu da main.
+    base=$(git merge-base "$local_sha" origin/main 2>/dev/null) || base=
+  else
+    base=$remote_sha
+  fi
+  if [ -z "$base" ] || ! git diff --quiet "$base" "$local_sha" -- apps/web packages/shared 2>/dev/null; then
+    changed=1
+  fi
+done
+
+[ -z "$changed" ] && exit 0
+
+echo "Push com mudanças no web: rodando o Lighthouse (SKIP_LIGHTHOUSE=1 para pular)."
+exec npm run lighthouse --silent
