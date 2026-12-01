@@ -496,6 +496,17 @@ body {
 .s-table {
   display: flex;
   flex-direction: column;
+  border-collapse: collapse;
+}
+/* <table> do componente Table: as linhas são grids, então thead/tbody não geram caixa */
+.s-table > thead,
+.s-table > tbody {
+  display: contents;
+}
+.s-table th,
+.s-table td {
+  padding: 0;
+  font-weight: inherit;
 }
 .s-tr {
   display: grid;
@@ -526,6 +537,10 @@ body {
 }
 .s-tr.is-selectable:hover {
   background: var(--surface-soft);
+}
+.s-tr.is-selectable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .s-table.is-dense .s-tr {
   padding: 7.5px 12px;
@@ -957,16 +972,11 @@ body {
 }
 
 /* ---------- modal / toast ---------- */
-.s-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgb(var(--shadow-rgb) / 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 50;
-}
 .s-modal {
+  /* <dialog> com showModal: o navegador centraliza com margin auto (o reset do Tailwind zera) */
+  margin: auto;
+  border: 0;
+  color: inherit;
   background: #fff;
   border-radius: calc(var(--r) + 2px);
   box-shadow: 0 12px 32px rgb(var(--shadow-rgb) / 0.18);
@@ -976,23 +986,29 @@ body {
   max-height: 85vh;
   overflow: auto;
 }
+.s-modal::backdrop {
+  background: rgb(var(--shadow-rgb) / 0.45);
+}
 .s-modal-title {
   font-size: 16px;
   font-weight: 800;
   color: var(--ink-900);
   margin-bottom: 14px;
 }
+/* popover: fica na camada do topo, por cima de um modal aberto */
 .s-toast {
   position: fixed;
+  inset: auto;
+  margin: 0;
   bottom: 22px;
   left: 50%;
   translate: -50% 0;
   background: var(--ink-900);
   color: #fff;
   padding: 11px 18px;
+  border: 0;
   border-radius: var(--r-sm);
   font-size: 13.5px;
-  z-index: 100;
   box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.3);
 }
 .s-toast.is-warn {
@@ -1013,7 +1029,7 @@ body {
 }
 
 /* modal: fade do fundo + cartão que cresce de 0.96 (modal fica centrado) */
-.s-overlay {
+.s-modal::backdrop {
   transition: opacity var(--dur-modal) var(--ease-out);
 }
 .s-modal {
@@ -1022,13 +1038,13 @@ body {
     transform var(--dur-modal) var(--ease-out);
 }
 @starting-style {
-  .s-overlay,
-  .s-modal {
+  .s-modal,
+  .s-modal::backdrop {
     opacity: 0;
   }
 }
-.s-overlay.is-instant,
-.s-overlay.is-instant .s-modal {
+.s-modal.is-instant,
+.s-modal.is-instant::backdrop {
   transition: none;
 }
 

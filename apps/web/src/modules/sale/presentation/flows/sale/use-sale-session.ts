@@ -15,7 +15,7 @@ import { messageOf } from './utils';
  * entrega à sessão as formas de pagamento ligadas nas Configurações.
  */
 export function useSaleSession({ onSettled }: { onSettled: () => void }) {
-  const invalidateSettlement = useInvalidate(...SALE_SETTLEMENT_EFFECTS);
+  const invalidateSettlement = useInvalidate(SALE_SETTLEMENT_EFFECTS);
   const [session] = useState(() =>
     createSaleSession({
       gateway: makeSaleGateway(),

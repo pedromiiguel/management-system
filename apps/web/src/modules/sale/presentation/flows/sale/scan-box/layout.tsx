@@ -20,7 +20,6 @@ export function ScanBoxLayout({
         <ScanBarcode size={22} />
         <input
           ref={inputRef}
-          autoFocus
           aria-label="Código de barras, SKU ou nome do produto"
           value={value}
           onChange={(event) => onChange(event.target.value)}
@@ -35,6 +34,7 @@ export function ScanBoxLayout({
             <div
               key={product.id}
               role="option"
+              tabIndex={-1}
               aria-selected={index === highlighted}
               className={clsx('s-suggest-item', index === highlighted && 'is-active')}
               onMouseDown={(event) => event.preventDefault()}

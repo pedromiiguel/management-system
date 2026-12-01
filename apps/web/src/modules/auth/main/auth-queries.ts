@@ -1,5 +1,5 @@
 import { queryOptions, useMutation } from '@tanstack/react-query';
-import { rootKeys } from '@main/query/query-keys';
+import { rootKeys, useInvalidate } from '@main/query/query-keys';
 import type { TLoginParams } from '../domain/session-model';
 import { makeAuthGateway } from './auth-factory';
 import { refreshSessionUser, startSession } from './session';
@@ -19,13 +19,18 @@ export const sessionQuery = () =>
     },
   });
 
-/** Login: guarda a sessão; o erro fica na tela (sem toast). */
+/**
+ * Login: guarda a sessão e invalida o `/auth/me` em cache, que é de quem estava
+ * logado antes. O erro fica na tela (sem toast).
+ */
 export function useLogin() {
+  const onSuccess = useInvalidate(['session']);
   return useMutation({
     mutationFn: async (params: TLoginParams) => {
       const { accessToken, user } = await makeAuthGateway().login(params);
       startSession(accessToken, user);
     },
+    onSuccess,
     meta: { toastError: false },
   });
 }

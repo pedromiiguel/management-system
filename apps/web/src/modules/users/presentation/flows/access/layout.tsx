@@ -38,7 +38,7 @@ export function AccessLayout({
             cells: [
               `${user.name} (${user.login})`,
               <Tag tone="accent">{user.role.name}</Tag>,
-              <Checkbox isOn={user.active} />,
+              <Checkbox isOn={user.active} label={`${user.name} ativo`} />,
             ],
           }))}
         />
@@ -71,6 +71,7 @@ export function AccessLayout({
                 <div key={role.id} className="text-center">
                   <Checkbox
                     isOn={role.permissions.includes(permission)}
+                    label={`${role.name}: ${PERMISSION_LABELS[permission]}`}
                     onChange={
                       role.system ? undefined : (isOn) => onPermissionToggle(role, permission, isOn)
                     }

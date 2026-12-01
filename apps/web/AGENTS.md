@@ -41,6 +41,9 @@ Estrutura e regra de dependência em [docs/arquitetura.md](../../docs/arquitetur
   continua aberto, use `setValue`.
 - Convenções do guia nos módulos: named exports, interfaces `I*`, types `T*`, `useState`
   terminando em `State`, `cond ? <X /> : null` (nunca `&&`), ternário de prop vira constante.
+- Modais usam o `<Modal>` (`<dialog>` nativo com `showModal`: foco preso, Esc e clique fora
+  chamam `onClose`). Campo que recebe o foco ao abrir leva `data-autofocus`, nunca
+  `autoFocus`; fora de modal, o controller foca (`setFocus` do react-hook-form ou um ref).
 - Formulários usam os schemas do shared via `@hookform/resolvers`. Como os schemas base não
   têm `.default()`, o formulário fornece os próprios `defaultValues`.
 - Preço da venda só pelo `priceSale` do shared; nada de float.

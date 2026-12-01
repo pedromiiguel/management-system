@@ -3,6 +3,12 @@
 // que `src/lib/session.ts` lê. O login passa pelo proxy `/api` do `vite preview`.
 const SESSION_TOKEN_KEY = 'sol.token';
 const SESSION_USER_KEY = 'sol.user';
+// Credencial pública do admin do banco de exemplo (`db:seed`), não um segredo: o Lighthouse
+// só roda contra a API local/semeada. Para outro usuário, defina LHCI_LOGIN e LHCI_PASSWORD.
+const SEED_ADMIN = { login: 'admin', password: 'admin123' };
+const credentials = process.env.LHCI_PASSWORD
+  ? { login: process.env.LHCI_LOGIN || SEED_ADMIN.login, password: process.env.LHCI_PASSWORD }
+  : SEED_ADMIN;
 
 module.exports = async (browser, { url }) => {
   // A tela de login é medida sem sessão (com sessão ela redireciona para o PDV).
@@ -25,8 +31,8 @@ module.exports = async (browser, { url }) => {
     },
     SESSION_TOKEN_KEY,
     SESSION_USER_KEY,
-    process.env.LHCI_LOGIN ?? 'admin',
-    process.env.LHCI_PASSWORD ?? 'admin123',
+    credentials.login,
+    credentials.password,
   );
   await page.close();
   if (error) throw new Error(error);

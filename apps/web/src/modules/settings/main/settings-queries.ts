@@ -11,7 +11,7 @@ export const settingsQuery = () =>
 
 /** A meta mensal aparece no painel financeiro; o prazo de validade, nos alertas de estoque. */
 export function useUpdateSettings() {
-  const onSuccess = useInvalidate('settings', 'financial', 'stock');
+  const onSuccess = useInvalidate(['settings', 'financial', 'stock']);
   return useMutation({
     mutationFn: (params: SettingsInput) => makeSettingsGateway().update(params),
     onSuccess,

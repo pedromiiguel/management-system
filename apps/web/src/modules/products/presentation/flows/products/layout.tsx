@@ -51,6 +51,7 @@ export function ProductsLayout({
           <div className="s-input w-[400px]">
             <Search size={15} />
             <input
+              aria-label="Buscar produto"
               value={search}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Buscar por nome, SKU ou código de barras…"

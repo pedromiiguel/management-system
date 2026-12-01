@@ -25,7 +25,7 @@ export const rootKeys = {
 export type Resource = keyof typeof rootKeys;
 
 /** `onSuccess` de mutation que invalida os recursos afetados. */
-export function useInvalidate(...resources: Resource[]) {
+export function useInvalidate(resources: readonly Resource[]) {
   const queryClient = useQueryClient();
   return () =>
     Promise.all(

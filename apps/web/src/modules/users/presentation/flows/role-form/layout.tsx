@@ -17,7 +17,12 @@ export function RoleFormLayout({
       <form onSubmit={onSubmit}>
         <div className="s-label">Nome do perfil</div>
         <div className="s-input mb-3">
-          <input autoFocus data-testid="role-name" placeholder="ex.: Caixa" {...register('name')} />
+          <input
+            data-autofocus
+            data-testid="role-name"
+            placeholder="ex.: Caixa"
+            {...register('name')}
+          />
         </div>
         <div className="s-label">Permissões</div>
         <div className="flex flex-col gap-1.5 max-h-[280px] overflow-auto">
@@ -25,6 +30,7 @@ export function RoleFormLayout({
             <label key={permission} className="flex items-center gap-2 text-[13.5px]">
               <Checkbox
                 isOn={permissions.includes(permission)}
+                label={PERMISSION_LABELS[permission]}
                 onChange={(isOn) => onPermissionToggle(permission, isOn)}
               />
               {PERMISSION_LABELS[permission]}

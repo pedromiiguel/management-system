@@ -19,7 +19,6 @@ export function StockEntryFormLayout({
       <div className="flex gap-2.5">
         <Field className="flex-1" label="Quantidade" error={fieldErrors.quantity?.message}>
           <input
-            autoFocus
             type="number"
             min="1"
             data-testid="entry-quantity"

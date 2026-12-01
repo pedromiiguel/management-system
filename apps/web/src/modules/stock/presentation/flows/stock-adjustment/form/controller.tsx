@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from '@presentation/utils/toast';
 import { useCreateStockAdjustment } from '@modules/stock/main/stock-queries';
@@ -17,7 +18,7 @@ export function StockAdjustmentFormController({
   onSaved,
 }: TStockAdjustmentFormProps) {
   const createAdjustment = useCreateStockAdjustment();
-  const { register, handleSubmit, formState } = useForm<
+  const { register, handleSubmit, setFocus, formState } = useForm<
     TStockAdjustmentFormInput,
     unknown,
     TStockAdjustmentFormOutput
@@ -25,6 +26,9 @@ export function StockAdjustmentFormController({
     resolver: zodResolver(stockAdjustmentFormSchema),
     mode: 'onChange',
   });
+
+  // Ao escolher o produto, o foco vai direto para a quantidade.
+  useEffect(() => setFocus('quantity'), [setFocus]);
 
   const handleSave = (input: TStockAdjustmentFormOutput) =>
     createAdjustment.mutate(

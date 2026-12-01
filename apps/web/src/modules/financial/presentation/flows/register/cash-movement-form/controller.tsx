@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { CashMovementType, type CashMovementInput } from '@beverage/shared';
 import { toast } from '@presentation/utils/toast';
 import { useCreateCashMovement } from '@modules/financial/main/financial-queries';
@@ -16,7 +16,7 @@ import type { TCashMovementFormFlowProps } from './types';
 /** Sangria, suprimento ou saída avulsa do caixa aberto. */
 export function CashMovementFormController({ onClose }: TCashMovementFormFlowProps) {
   const create = useCreateCashMovement();
-  const { register, handleSubmit, watch, setValue, formState } = useForm<
+  const { register, handleSubmit, control, setValue, formState } = useForm<
     TCashMovementFormInput,
     unknown,
     CashMovementInput
@@ -25,7 +25,7 @@ export function CashMovementFormController({ onClose }: TCashMovementFormFlowPro
     mode: 'onChange',
     defaultValues: { type: CashMovementType.PULL, amount: '', description: '' },
   });
-  const type = watch('type');
+  const type = useWatch({ control, name: 'type' });
   const isPull = type === CashMovementType.PULL;
 
   const handleSave = (input: CashMovementInput) =>

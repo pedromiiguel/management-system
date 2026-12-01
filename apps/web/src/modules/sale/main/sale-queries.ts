@@ -27,7 +27,7 @@ export const salesHistoryQuery = (period: IPeriod, page: number) =>
 
 /** Estornar: desfaz uma venda concluída (VOIDED), devolvendo estoque e valores. */
 export function useVoidSale() {
-  const onSuccess = useInvalidate(...SALE_SETTLEMENT_EFFECTS);
+  const onSuccess = useInvalidate(SALE_SETTLEMENT_EFFECTS);
   return useMutation({
     mutationFn: (saleId: string) => makeSaleGateway().void(saleId),
     onSuccess,
@@ -41,7 +41,7 @@ export const customerSearchQuery = (search: string) =>
   });
 
 export function useCreateCustomer() {
-  const onSuccess = useInvalidate('customers');
+  const onSuccess = useInvalidate(['customers']);
   return useMutation({
     mutationFn: (input: CustomerInput) => makeCustomersGateway().create(input),
     onSuccess,
