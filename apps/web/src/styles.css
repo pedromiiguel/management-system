@@ -1044,21 +1044,23 @@ body {
   }
 }
 
-/* login: o cartão sobe de leve; os itens da marca entram escalonados */
+/* login: o cartão sobe de leve; os itens da marca entram escalonados.
+   Mais lento que o resto (420ms): a tela aparece uma vez por turno, então
+   a entrada pode ser mais calma. */
 .s-login-form,
 .s-login-feat {
   transition:
-    opacity 280ms var(--ease-out),
-    transform 280ms var(--ease-out);
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
 }
 .s-login-feat:nth-child(2) {
-  transition-delay: 50ms;
+  transition-delay: 80ms;
 }
 .s-login-feat:nth-child(3) {
-  transition-delay: 90ms;
+  transition-delay: 140ms;
 }
 .s-login-feat:nth-child(4) {
-  transition-delay: 140ms;
+  transition-delay: 220ms;
 }
 @starting-style {
   .s-login-form,
