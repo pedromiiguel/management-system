@@ -5,6 +5,21 @@ export function scanInput(page: Page): Locator {
   return page.getByLabel('Código de barras, SKU ou nome do produto');
 }
 
+/**
+ * Dispara um atalho global (F2/F4/F5-F8/F10/Delete/Escape) via KeyboardEvent
+ * sintético no document, em vez de page.keyboard.press: teclas de função
+ * despachadas pelo CDP às vezes são engolidas antes de chegar à página.
+ * Despachar direto no document entrega de forma determinística ao listener
+ * dos atalhos, sem depender de foco real de janela.
+ */
+export async function pressHotkey(page: Page, key: string): Promise<void> {
+  await page.evaluate((k) => {
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: k, code: k, bubbles: true, cancelable: true }),
+    );
+  }, key);
+}
+
 export function totalValue(page: Page): Locator {
   return page.getByTestId('sale-total');
 }
