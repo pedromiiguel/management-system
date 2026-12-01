@@ -39,6 +39,7 @@
 
   /* movimento — ver a seção "movimento" no fim do arquivo */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-press: 160ms;
   --dur-modal: 200ms;
   --dur-toast: 400ms;
@@ -108,16 +109,22 @@ body {
   font-weight: 800;
 }
 .s-nav {
+  --nav-item-h: 40px;
+  --nav-gap: 2px;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--nav-gap);
   flex: 1;
 }
 .s-nav-item {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--nav-item-h);
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 10px 12px;
+  padding: 0 12px;
   font-size: 14px;
   font-weight: 500;
   border-radius: var(--r-sm);
@@ -125,14 +132,48 @@ body {
   color: inherit;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 120ms ease;
 }
 .s-nav-item:hover {
   background: rgba(255, 255, 255, 0.05);
 }
-.s-nav-item.is-active {
+/* Destaque do item ativo: um só elemento que desliza até o item da rota
+   (ver "movimento"). O item só muda a cor e o peso do texto.
+   Um seletor :has por posição: item novo no NAV (app-shell) ganha uma linha aqui. */
+.s-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-item-h);
+  box-sizing: border-box;
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--accent);
   background: rgba(255, 255, 255, 0.09);
+  opacity: 0;
+  pointer-events: none;
+}
+.s-nav:has(.s-nav-item.is-active)::before {
+  opacity: 1;
+}
+.s-nav:has(.s-nav-item:nth-child(2).is-active)::before {
+  transform: translateY(calc(1 * (var(--nav-item-h) + var(--nav-gap))));
+}
+.s-nav:has(.s-nav-item:nth-child(3).is-active)::before {
+  transform: translateY(calc(2 * (var(--nav-item-h) + var(--nav-gap))));
+}
+.s-nav:has(.s-nav-item:nth-child(4).is-active)::before {
+  transform: translateY(calc(3 * (var(--nav-item-h) + var(--nav-gap))));
+}
+.s-nav:has(.s-nav-item:nth-child(5).is-active)::before {
+  transform: translateY(calc(4 * (var(--nav-item-h) + var(--nav-gap))));
+}
+.s-nav:has(.s-nav-item:nth-child(6).is-active)::before {
+  transform: translateY(calc(5 * (var(--nav-item-h) + var(--nav-gap))));
+}
+.s-nav-item.is-active {
   color: #fff;
-  border-left-color: var(--accent);
   font-weight: 700;
 }
 .s-side-foot {
@@ -1045,6 +1086,12 @@ body {
 
   .s-knob {
     transition: transform var(--dur-press) var(--ease-out);
+  }
+
+  /* sidebar: o destaque desliza do item anterior para o novo (movimento na
+     tela → ease-in-out); curto porque a navegação acontece dezenas de vezes por dia */
+  .s-nav::before {
+    transition: transform 180ms var(--ease-in-out);
   }
 
   @starting-style {
