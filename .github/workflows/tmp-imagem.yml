@@ -1,0 +1,36 @@
+name: TEMP imagem da API (removido no commit seguinte)
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: novo }
+      - uses: actions/checkout@v4
+        with: { path: antigo, ref: main }
+      - name: Builds
+        run: |
+          for v in antigo novo; do
+            s=$(date +%s); docker build -q -f $v/apps/api/Dockerfile -t api:$v $v; echo "BUILD $v $(( $(date +%s)-s ))s"
+            echo "// cache" >> $v/apps/api/src/main.ts
+            s=$(date +%s); docker build -q -f $v/apps/api/Dockerfile -t api:$v-2 $v; echo "REBUILD $v $(( $(date +%s)-s ))s"
+          done
+          docker images api
+      - name: Subir e testar
+        run: |
+          docker network create n
+          docker run -d --name postgres --network n -e POSTGRES_USER=beverage -e POSTGRES_PASSWORD=beverage -e POSTGRES_DB=beverage postgres:17-alpine
+          sleep 6
+          for v in antigo novo; do
+            docker exec postgres psql -U beverage -d postgres -c "create database $v"
+            docker run -d --name $v --network n -p 3000:3000 -e DATABASE_URL="postgresql://beverage:beverage@postgres:5432/$v?schema=public" -e JWT_SECRET=x -e CORS_ORIGIN=http://localhost api:$v
+            code=000; for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w '%{http_code}' localhost:3000/api/auth/me || true); [ "$code" = 401 ] && break; sleep 1; done
+            echo "SMOKE $v auth/me=$code em ${i}s; login=$(curl -s -o /dev/null -w '%{http_code}' -H 'content-type: application/json' -d '{"login":"x","password":"y"}' localhost:3000/api/auth/login)"
+            docker stats --no-stream --format "STATS $v {{.MemUsage}}" $v
+            docker logs $v 2>&1 | tail -15; docker rm -f $v
+            [ "$code" = 401 ]
+          done
