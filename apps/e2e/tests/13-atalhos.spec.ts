@@ -10,8 +10,8 @@ import {
 import { PRODUCTS } from './support/seed-data';
 
 test.describe('atalhos de teclado', () => {
-  test.beforeAll(() => {
-    resetDatabase();
+  test.beforeAll(async () => {
+    await resetDatabase();
   });
 
   test.beforeEach(async ({ page }) => {

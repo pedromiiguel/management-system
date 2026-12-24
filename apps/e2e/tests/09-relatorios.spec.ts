@@ -119,7 +119,7 @@ test.describe('Relatórios — Mais vendidos / margem', () => {
   // produto em todo o período — uma 2ª venda do mesmo produto no mesmo
   // describe inflaria os totais esperados.
   test.beforeEach(async ({ page }) => {
-    resetDatabase();
+    await resetDatabase();
     await completeKnownSale(page, [{ code: PRODUCTS.brahma.ean, quantity: 4 }]);
   });
 

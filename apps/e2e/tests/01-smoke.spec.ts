@@ -3,8 +3,8 @@ import { resetDatabase } from './support/db';
 import { openSalePage } from './support/sale';
 
 test.describe('harness', () => {
-  test.beforeAll(() => {
-    resetDatabase();
+  test.beforeAll(async () => {
+    await resetDatabase();
   });
 
   test('com a sessão persistida, a frente de caixa carrega com uma venda em andamento', async ({
