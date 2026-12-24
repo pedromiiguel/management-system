@@ -1,26 +1,36 @@
-import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { localResetEnv } from '../../../api/test/support/local-database';
+import { resetLocalDatabase } from '../../../api/test/support/database';
+import { migrateFresh } from '../../../api/test/support/migrate';
 
-const repoRoot = path.resolve(__dirname, '../../../..');
-const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const API_DOTENV = path.resolve(__dirname, '../../../api/.env');
+
+/** Mesmo .env que a API carrega; o ambiente do processo tem prioridade. */
+function loadApiEnv(): void {
+  if (existsSync(API_DOTENV)) process.loadEnvFile(API_DOTENV);
+}
 
 /**
- * Reset de schema + seed determinístico (base + fixtures). Chamado uma vez por
- * arquivo de teste (test.beforeAll) — nunca por teste individual, porque o
- * domínio é acumulativo (estoque, caixa, fiado) e cada arquivo precisa partir
- * de um estado conhecido. Ver "Testes" em docs/arquitetura.md.
- *
- * Roda o `db:reset` da raiz, que compila o shared antes do seed — o seed usa
- * o `dist/` do shared e nunca roda com um shared desatualizado. A guarda de
- * banco local e o consentimento do Prisma são os mesmos da suíte da API.
+ * Schema do zero (todas as migrações) + seed. Uma vez por execução, no
+ * auth.setup.ts, antes de qualquer arquivo de teste.
  */
-export function resetDatabase(): void {
-  execFileSync(npmCmd, ['run', 'db:reset'], {
-    cwd: repoRoot,
-    stdio: 'inherit',
-    // No Windows, .cmd precisa passar pelo shell — sem isso o spawn falha com EINVAL.
-    shell: process.platform === 'win32',
-    env: localResetEnv(),
-  });
+export async function recreateDatabase(): Promise<void> {
+  loadApiEnv();
+  migrateFresh();
+  await resetDatabase();
+}
+
+/**
+ * Volta o banco a seed base + fixtures. Chamado em test.beforeAll — nunca por
+ * teste individual, porque o domínio é acumulativo (estoque, caixa, fiado) e
+ * cada bloco precisa partir de um estado conhecido. Ver "Testes" em
+ * docs/arquitetura.md.
+ *
+ * Usa o mesmo `resetData` da suíte da API: esvazia as tabelas e semeia neste
+ * processo, sem refazer migrações nem subir npm/prisma/ts-node a cada bloco.
+ * A guarda de banco local também é a mesma.
+ */
+export async function resetDatabase(): Promise<void> {
+  loadApiEnv();
+  await resetLocalDatabase();
 }

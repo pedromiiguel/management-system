@@ -4,8 +4,8 @@ import { addKnownItems, ensureFreshSale, qtyInput, saleItemRow, scanInput } from
 import { PRODUCTS } from './support/seed-data';
 
 test.describe('abertura de venda, campo de código e busca', () => {
-  test.beforeAll(() => {
-    resetDatabase();
+  test.beforeAll(async () => {
+    await resetDatabase();
   });
 
   test.beforeEach(async ({ page }) => {

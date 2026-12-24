@@ -20,3 +20,13 @@ export async function resetData(prisma: PrismaClient) {
   await seedBase(prisma);
   await seedFixtures(prisma);
 }
+
+/** `resetData` com cliente próprio, para quem não sobe a app no mesmo processo (apps/e2e). */
+export async function resetLocalDatabase() {
+  const prisma = new PrismaClient();
+  try {
+    await resetData(prisma);
+  } finally {
+    await prisma.$disconnect();
+  }
+}

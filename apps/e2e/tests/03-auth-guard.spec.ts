@@ -7,8 +7,8 @@ import { ADMIN } from './support/seed-data';
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('autenticação e guarda de rota', () => {
-  test.beforeAll(() => {
-    resetDatabase();
+  test.beforeAll(async () => {
+    await resetDatabase();
   });
 
   test('acessar uma rota protegida sem sessão redireciona para o login', async ({ page }) => {

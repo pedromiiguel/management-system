@@ -55,7 +55,7 @@ O workflow [`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml) roda a
 suíte do `apps/e2e` em todo PR e push na `main` que mexe em `apps/`,
 `packages/shared/` ou na infra. Sobe um Postgres 17 descartável, aplica as
 migrations e roda `npm run test:e2e` (o `playwright.config` sobe `dev:api` e
-`dev:web`; cada arquivo de teste zera o banco com `db:reset`). Em falha, o
+`dev:web`; cada bloco de testes volta o banco ao seed com `resetDatabase()`). Em falha, o
 relatório HTML, traces e vídeos ficam no artefato `playwright-report`.
 
 Fica fora do `ci-cd.yml` de propósito: leva alguns minutos e não segura o `CI ok`

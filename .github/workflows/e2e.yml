@@ -75,8 +75,8 @@ jobs:
       - name: Chromium do Playwright
         working-directory: apps/e2e
         run: npx playwright install --with-deps chromium
-      # Cria o schema antes de subir a API; cada arquivo de teste ainda roda o
-      # próprio `db:reset` (seed base + fixtures).
+      # Cria o schema antes de subir a API; o seed (base + fixtures) é do
+      # auth.setup.ts e do `resetDatabase()` de cada bloco de testes.
       - name: Banco
         run: npm run db:migrate
       # O playwright.config sobe `dev:api` e `dev:web` (webServer).

@@ -1,6 +1,6 @@
 import { expect, test as setup } from '@playwright/test';
 import { AUTH_FILE } from '../../playwright.config';
-import { resetDatabase } from '../support/db';
+import { recreateDatabase } from '../support/db';
 import { ADMIN } from '../support/seed-data';
 
 // Roda uma vez, antes de qualquer arquivo do projeto "chromium" (dependencies
@@ -8,7 +8,7 @@ import { ADMIN } from '../support/seed-data';
 // é forjado nem obtido chamando a API diretamente — e persiste o estado de
 // armazenamento para os demais testes reaproveitarem.
 setup('autentica uma vez e persiste a sessão', async ({ page }) => {
-  resetDatabase();
+  await recreateDatabase();
 
   await page.goto('/login');
   await page.getByLabel('Usuário').fill(ADMIN.login);

@@ -13,8 +13,8 @@ import {
 import { CUSTOMER_NAME, PRODUCTS } from './support/seed-data';
 
 test.describe('pagamento, conclusão e cupom', () => {
-  test.beforeAll(() => {
-    resetDatabase();
+  test.beforeAll(async () => {
+    await resetDatabase();
   });
 
   test.beforeEach(async ({ page }) => {

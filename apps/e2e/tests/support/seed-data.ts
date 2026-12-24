@@ -1,5 +1,5 @@
 /**
- * Dados que o reset da suíte (`npm run db:reset` → seed base + fixtures)
+ * Dados que o reset da suíte (`resetDatabase` → seed base + fixtures)
  * garante existir. Vêm direto do seed da API — os testes não copiam valores.
  */
 import { FIXTURES } from '../../../api/prisma/seed/seed-data';

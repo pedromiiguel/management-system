@@ -118,10 +118,10 @@ Uma funcionalidade nova costuma ser: schema no shared → módulo na API com per
   negócio e suas ramificações (BR-xx, permissões, erros). Um `migrate reset`
   por execução; cada bloco volta a "seed base + fixtures" com `t.reset()`.
 - `apps/e2e`: Playwright contra web + api — verifica a integração UI ↔ API no
-  caminho feliz, pelos nomes acessíveis em pt-BR. O banco é resetado uma vez
-  por arquivo (`npm run db:reset` da raiz, que compila o shared antes do seed),
-  então testes de um mesmo arquivo compartilham estado e cada arquivo parte do
-  zero. Dados esperados vêm do seed da API (`support/seed-data.ts`) e os
+  caminho feliz, pelos nomes acessíveis em pt-BR. As migrações
+  rodam uma vez por execução (`auth.setup.ts`); depois, cada arquivo (ou bloco)
+  volta a "seed base + fixtures" com `resetDatabase()`, o mesmo `resetData` da
+  suíte da API, então testes de um mesmo bloco compartilham estado. Dados esperados vêm do seed da API (`support/seed-data.ts`) e os
   formatos de dinheiro do próprio web (`support/format.ts`).
 - As duas suítes apagam o banco do `DATABASE_URL`.
   `apps/api/test/support/local-database.ts` recusa `NODE_ENV=production` e

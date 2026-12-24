@@ -14,8 +14,8 @@ import {
 import { PRODUCTS } from './support/seed-data';
 
 test.describe('quantidade — estado otimista, debounce e flush', () => {
-  test.beforeAll(() => {
-    resetDatabase();
+  test.beforeAll(async () => {
+    await resetDatabase();
   });
 
   test.beforeEach(async ({ page }) => {
