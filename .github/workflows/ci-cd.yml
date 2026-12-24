@@ -42,13 +42,14 @@ jobs:
               - 'package-lock.json'
               - 'tsconfig.base.json'
               - '.nvmrc'
+            # `!(*.md)`: AGENTS.md e afins dentro dos apps não testam nem publicam nada.
             shared:
-              - 'packages/shared/**'
+              - 'packages/shared/**/!(*.md)'
             api:
-              - 'apps/api/**'
+              - 'apps/api/**/!(*.md)'
               - 'railway.json'
             web:
-              - 'apps/web/**'
+              - 'apps/web/**/!(*.md)'
 
   check:
     name: Formatação e lint (vp check)

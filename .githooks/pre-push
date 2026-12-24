@@ -1,6 +1,7 @@
 #!/bin/sh
 # Roda o Lighthouse (apps/web/lighthouse/run.mjs) antes do push, só quando o
-# push leva mudança em apps/web ou packages/shared. Precisa da API em
+# push leva mudança em apps/web ou packages/shared (menos docs e testes, que
+# não mudam a página medida). Precisa da API em
 # localhost:3000 (`npm run dev:api`). Ativado pelo `npm install` (script
 # `prepare` da raiz aponta o core.hooksPath para .githooks).
 # Para pular uma vez: SKIP_LIGHTHOUSE=1 git push (ou git push --no-verify).
@@ -18,7 +19,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   else
     base=$remote_sha
   fi
-  if [ -z "$base" ] || ! git diff --quiet "$base" "$local_sha" -- apps/web packages/shared 2>/dev/null; then
+  if [ -z "$base" ] || ! git diff --quiet "$base" "$local_sha" -- \
+    apps/web packages/shared ':(exclude)*.md' ':(exclude)*.test.ts' 2>/dev/null; then
     changed=1
   fi
 done

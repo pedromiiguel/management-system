@@ -6,7 +6,7 @@ verifica mudou; o job `changes` decide por pasta:
 
 | Mudou                                                               | Roda                                |
 | ------------------------------------------------------------------- | ----------------------------------- |
-| só docs (`docs/`, `*.md` fora dos apps…)                            | só o `check` (Oxfmt + Oxlint)       |
+| só docs (`docs/` e qualquer `*.md`, inclusive dentro dos apps)      | só o `check` (Oxfmt + Oxlint)       |
 | `apps/web/`                                                         | `web` (+ deploy do front na `main`) |
 | `apps/api/` ou `railway.json`                                       | `api`, `api-e2e` (+ deploy da API)  |
 | `packages/shared/` ou infra (workflow, lockfile, `package.json`, …) | tudo                                |
