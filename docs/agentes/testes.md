@@ -15,6 +15,11 @@ O que cada suíte cobre e como o banco é resetado: [arquitetura.md › Testes](
 | `npm run test:e2e:api` | e2e da API (jest `--runInBand`, Postgres real)                                          |
 | `npm run test:e2e`     | Playwright (`apps/e2e`); sobe ou reaproveita `dev:api` + `dev:web` nas portas 3000/5173 |
 
+Suíte Playwright inteira gastando menos CPU e RAM: `npm run build` e depois
+`E2E_BUILD=1 npm run test:e2e` (API compilada + `vite preview`; pare o `npm run dev` antes,
+senão ele é reaproveitado). Durante a mudança, rode só o arquivo afetado:
+`npm run test:e2e -- 07-produtos`.
+
 Um teste só:
 
 - `npm test --workspace apps/api -- shared-enums` (trecho do nome do arquivo ou `-t "nome"`)

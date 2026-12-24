@@ -5,6 +5,14 @@ const repoRoot = path.resolve(__dirname, '../..');
 const WEB_PORT = 5173;
 const API_PORT = 3000;
 
+// E2E_BUILD=1 testa o build de produção (`npm run build` antes) em vez dos servidores de
+// dev: sem dois watchers e sem compilar a web a cada página. É o que o CI usa.
+const useBuild = process.env.E2E_BUILD === '1';
+const API_COMMAND = useBuild ? 'npm run start --workspace apps/api' : 'npm run dev:api';
+const WEB_COMMAND = useBuild
+  ? `npm run preview --workspace apps/web -- --port ${WEB_PORT} --strictPort`
+  : 'npm run dev:web';
+
 export const AUTH_FILE = path.join(__dirname, '.auth/operador.json');
 
 // Suíte E2E — Playwright, apenas Chromium. Roda sob demanda e no CI
@@ -20,7 +28,8 @@ export default defineConfig({
     baseURL: `http://localhost:${WEB_PORT}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    // No CI o trace já traz a sequência de telas; gravar vídeo de todo teste só gasta CPU.
+    video: process.env.CI ? 'off' : 'retain-on-failure',
   },
   projects: [
     {
@@ -35,18 +44,18 @@ export default defineConfig({
       dependencies: ['setup'],
     },
   ],
-  // Servidores de dev (Vite + Nest em watch) — reaproveitados quando já
+  // Por padrão, servidores de dev (Vite + Nest em watch) — reaproveitados quando já
   // estiverem no ar, para não pagar boot a cada rodada durante a refatoração.
   webServer: [
     {
-      command: 'npm run dev:api',
+      command: API_COMMAND,
       cwd: repoRoot,
       port: API_PORT,
       reuseExistingServer: true,
       timeout: 60_000,
     },
     {
-      command: 'npm run dev:web',
+      command: WEB_COMMAND,
       cwd: repoRoot,
       port: WEB_PORT,
       reuseExistingServer: true,
