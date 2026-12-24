@@ -12,6 +12,9 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "incremental": true,
+    // Fora do dist/: o build limpa o dist e perderia o cache.
+    "tsBuildInfoFile": "node_modules/.cache/tsc/web.tsbuildinfo",
     "baseUrl": ".",
     "paths": {
       "@shared/*": ["src/@shared/*"],
