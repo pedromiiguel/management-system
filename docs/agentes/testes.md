@@ -32,6 +32,8 @@ Um teste só:
   mockado à mão. Handler que só repassa o HTTP não ganha teste: o e2e cobre.
 - Jest e vitest mapeiam `@beverage/shared` para o código-fonte TypeScript, então não
   precisam do build do shared.
+- Jest e vitest só transpilam o TypeScript: erro de tipo aparece no `npm run typecheck`,
+  não no teste.
 
 ## Pegadinhas
 

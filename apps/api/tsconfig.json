@@ -8,6 +8,8 @@
     "outDir": "./dist",
     "baseUrl": "./",
     "incremental": true,
+    // O ts-jest passa a só transpilar: quem confere tipos é o `tsc` (npm run typecheck).
+    "isolatedModules": true,
     "strictPropertyInitialization": false,
     "paths": {
       "@beverage/shared": ["../../packages/shared/src"]
