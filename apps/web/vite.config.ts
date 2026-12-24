@@ -35,5 +35,8 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // Um worker para vários arquivos, em vez de um por arquivo. Estado global que um
+    // teste mude (timers falsos, stubs) tem que ser desfeito no afterEach.
+    isolate: false,
   },
 });
