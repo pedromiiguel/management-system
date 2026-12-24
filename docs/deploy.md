@@ -1,8 +1,9 @@
 # Deploy (CI/CD)
 
 O workflow [`.github/workflows/ci-cd.yml`](../.github/workflows/ci-cd.yml) roda em
-todo pull request e em todo push em `main`. Cada job roda só se a parte que ele
-verifica mudou; o job `changes` decide por pasta:
+todo pull request e em todo push em `main`. Cada parte roda só se o que ela
+verifica mudou; o job `changes` decide por pasta (`check`, `shared`, `api` e `web`
+são etapas do mesmo job, `verify`, para instalar as dependências uma vez só):
 
 | Mudou                                                               | Roda                                |
 | ------------------------------------------------------------------- | ----------------------------------- |
@@ -15,11 +16,11 @@ verifica mudou; o job `changes` decide por pasta:
 
 | Job          | O que faz                                                                               |
 | ------------ | --------------------------------------------------------------------------------------- |
-| `check`      | `vp check`: formatação (Oxfmt) e lint (Oxlint) do repositório inteiro (sempre)          |
-| `shared`     | type-check e testes do pacote shared                                                    |
-| `api`        | build (shared → api), type-check e testes unitários                                     |
+| `verify`     | `check`: `vp check`, formatação (Oxfmt) e lint (Oxlint) do repositório inteiro (sempre) |
+|              | `shared`: type-check e testes do pacote shared                                          |
+|              | `api`: build (shared → api), type-check e testes unitários                              |
+|              | `web`: build, type-check e testes                                                       |
 | `api-e2e`    | testes e2e da API contra um Postgres 17 descartável do próprio job                      |
-| `web`        | build, type-check e testes                                                              |
 | `ci-ok`      | verde quando nenhum job falhou (pulado conta como ok) — use este como check obrigatório |
 | `deploy-api` | `railway up --ci` e smoke test (`GET /auth/me` sem token tem que dar 401)               |
 | `deploy-web` | builda o web com `VITE_API_URL` e publica os estáticos na Vercel (`--prebuilt --prod`)  |

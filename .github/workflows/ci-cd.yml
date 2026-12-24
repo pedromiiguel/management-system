@@ -1,4 +1,4 @@
-# CI/CD: cada job roda só quando o que ele verifica mudou (filtro por pasta no
+# CI/CD: cada parte roda só quando o que ela verifica mudou (filtro por pasta no
 # job `changes`). Mudança só de docs roda apenas o `vp check` (formatação e
 # lint). Em push na `main`, e só se o `ci-ok` passar, publica a API no Railway
 # e o front na Vercel — cada um só se a sua parte mudou. Secrets, variáveis e regras: docs/deploy.md.
@@ -50,56 +50,55 @@ jobs:
             web:
               - 'apps/web/**'
 
-  check:
-    name: Formatação e lint (vp check)
+  # Um job só para tudo que não precisa de banco: o `npm ci` custa mais que as
+  # etapas em si, então instalar uma vez sai mais barato que um job por pasta.
+  # `!cancelled()`: uma etapa que falha não esconde o resultado das outras.
+  verify:
+    name: Verificação (lint, type-check, build e testes)
+    needs: changes
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - id: install
+        run: npm ci # o postinstall da API roda `prisma generate`
       # Roda sempre, porque docs também seguem o Oxfmt. `vp check` = Oxfmt
       # (formatação) + Oxlint (lint), com a config do vite.config.ts da raiz.
-      - run: npm ci
-      - run: npm run check
+      - name: Formatação e lint (vp check)
+        run: npm run check
 
-  shared:
-    name: Shared (type-check e testes)
-    needs: changes
-    if: needs.changes.outputs.shared == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx tsc --noEmit -p packages/shared/tsconfig.json
-      - run: npm test --workspace packages/shared
+      - name: Shared — type-check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.shared == 'true' }}
+        run: npx tsc --noEmit -p packages/shared/tsconfig.json
+      - name: Shared — testes
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.shared == 'true' }}
+        run: npm test --workspace packages/shared
 
-  api:
-    name: API (build, type-check e testes unitários)
-    needs: changes
-    if: needs.changes.outputs.api == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci # o postinstall da API roda `prisma generate`
-      - name: Build (shared → api)
+      - name: API — build (shared → api)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.api == 'true' }}
         run: npm run build --workspace packages/shared && npm run build --workspace apps/api
-      - name: Type-check
+      - name: API — type-check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.api == 'true' }}
         run: npx tsc --noEmit -p apps/api/tsconfig.json
-      - name: Testes unitários
+      - name: API — testes unitários
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.api == 'true' }}
         run: npm test --workspace apps/api
+
+      # O build vem antes do type-check: `vite build` gera routeTree.gen.ts
+      # (fora do git), que o tsc do web precisa.
+      - name: Web — build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.web == 'true' }}
+        run: npm run build --workspace apps/web
+      - name: Web — type-check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.web == 'true' }}
+        run: npm run typecheck --workspace apps/web
+      - name: Web — testes unitários
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.changes.outputs.web == 'true' }}
+        run: npm test --workspace apps/web
 
   api-e2e:
     name: API (testes e2e com Postgres)
@@ -133,33 +132,11 @@ jobs:
       - run: npm ci
       - run: npm run test:e2e:api
 
-  web:
-    name: Web (build, type-check e testes)
-    needs: changes
-    if: needs.changes.outputs.web == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      # O build vem antes do type-check: `vite build` gera routeTree.gen.ts
-      # (fora do git), que o tsc do web precisa.
-      - name: Build
-        run: npm run build --workspace apps/web
-      - name: Type-check
-        run: npm run typecheck --workspace apps/web
-      - name: Testes unitários
-        run: npm test --workspace apps/web
-
   # Check único para a proteção de branch: verde quando nenhum job falhou
   # (job pulado por não ter mudança conta como ok).
   ci-ok:
     name: CI ok
-    needs: [changes, check, shared, api, api-e2e, web]
+    needs: [changes, verify, api-e2e]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
