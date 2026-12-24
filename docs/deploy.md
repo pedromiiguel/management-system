@@ -54,9 +54,10 @@ por falta de mudança, só o `ci-ok` garante o resultado.
 O workflow [`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml) roda a
 suíte do `apps/e2e` em todo PR e push na `main` que mexe em `apps/`,
 `packages/shared/` ou na infra. Sobe um Postgres 17 descartável, aplica as
-migrations e roda `npm run test:e2e` (o `playwright.config` sobe `dev:api` e
-`dev:web`; cada bloco de testes volta o banco ao seed com `resetDatabase()`). Em falha, o
-relatório HTML, traces e vídeos ficam no artefato `playwright-report`.
+migrations, compila tudo (`npm run build`) e roda `npm run test:e2e` com `E2E_BUILD=1`:
+o `playwright.config` sobe a API compilada e o `vite preview` em vez de `dev:api` e
+`dev:web`. Cada bloco de testes volta o banco ao seed com `resetDatabase()`. Em falha, o
+relatório HTML e os traces ficam no artefato `playwright-report`.
 
 Fica fora do `ci-cd.yml` de propósito: leva alguns minutos e não segura o `CI ok`
 nem o deploy. Para que ele também barre o merge, marque **E2E ok** como check
